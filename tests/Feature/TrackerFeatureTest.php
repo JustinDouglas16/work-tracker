@@ -10,6 +10,7 @@ use Database\Seeders\JustinUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Vite;
 use Laravel\Fortify\Actions\ConfirmTwoFactorAuthentication;
 use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
 use PragmaRX\Google2FA\Google2FA;
@@ -185,7 +186,7 @@ it('requires a two factor code after password when enabled', function (): void {
     $this->get(route('two-factor.login'))
         ->assertSuccessful()
         ->assertSee('Enter your code')
-        ->assertSee('resources/js/app.js');
+        ->assertSee(Vite::asset('resources/js/app.js'));
 });
 
 it('accrues missed paid leave months when dashboard is opened', function (): void {
